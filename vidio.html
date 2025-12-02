@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Page</title>
+    <style>
+        body {
+            background-color: skyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .video-frame {
+            border: 5px solid white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        video {
+            width: 600px;
+            height: 400px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: pink;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-frame">
+        <video id="video" autoplay muted>
+            <source src="sponge.mp4" type="video/mp4"> <!-- Ganti dengan URL video Anda -->
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <button id="button" onclick="window.location.href='terakhir.html'">Lanjut</button>
+    <audio autoplay loop volume="0.3">
+        <source src="https://www.soundjay.com/misc/sounds/nature-sounds.wav" type="audio/wav"> <!-- Ganti dengan musik Anda -->
+    </audio>
+
+    <script>
+        const video = document.getElementById('video');
+        const button = document.getElementById('button');
+
+        // Auto-click tombol setelah video selesai atau setelah 10 detik
+        video.addEventListener('ended', () => {
+            button.click();
+        });
+        setTimeout(() => {
+            if (!video.ended) {
+                button.click();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

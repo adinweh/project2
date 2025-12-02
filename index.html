@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <style>
+        body {
+            background-color: pink;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .bear {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: walk 5s linear forwards;
+            cursor: pointer;
+        }
+        @keyframes walk {
+            0% { right: -100px; }
+            100% { right: 100vw; }
+        }
+        .bear svg {
+            width: 100%;
+            height: 100%;
+        }
+        .leg {
+            animation: step 0.5s infinite alternate;
+        }
+        @keyframes step {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bear" id="bear">
+        <svg viewBox="0 0 100 100">
+            <!-- Tubuh -->
+            <ellipse cx="50" cy="60" rx="25" ry="20" fill="#8B4513"/>
+            <!-- Kepala -->
+            <circle cx="50" cy="35" r="20" fill="#8B4513"/>
+            <!-- Telinga -->
+            <circle cx="35" cy="25" r="8" fill="#654321"/>
+            <circle cx="65" cy="25" r="8" fill="#654321"/>
+            <!-- Mata -->
+            <circle cx="45" cy="30" r="3" fill="black"/>
+            <circle cx="55" cy="30" r="3" fill="black"/>
+            <!-- Hidung -->
+            <ellipse cx="50" cy="40" rx="2" ry="1" fill="black"/>
+            <!-- Mulut -->
+            <path d="M45 45 Q50 50 55 45" stroke="black" stroke-width="2" fill="none"/>
+            <!-- Kaki (dengan animasi) -->
+            <rect x="35" y="75" width="5" height="10" fill="#654321" class="leg"/>
+            <rect x="45" y="75" width="5" height="10" fill="#654321" class="leg"/>
+            <rect x="55" y="75" width="5" height="10" fill="#654321" class="leg"/>
+            <rect x="65" y="75" width="5" height="10" fill="#654321" class="leg"/>
+            <!-- Ekor -->
+            <circle cx="75" cy="65" r="5" fill="#654321"/>
+        </svg>
+    </div>
+    <audio autoplay loop volume="0.3">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Ganti dengan musik Anda -->
+    </audio>
+
+    <script>
+        const bear = document.getElementById('bear');
+        bear.addEventListener('click', () => {
+            window.location.href = 'main.html';
+        });
+
+        // Auto-click setelah animasi selesai (5 detik)
+        setTimeout(() => {
+            bear.click();
+        }, 5000);
+    </script>
+</body>
+</html>
